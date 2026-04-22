@@ -1,0 +1,150 @@
+:root {
+  --bg: #0c1016;
+  --panel: #151c26;
+  --border: #2a3544;
+  --text: #e8edf4;
+  --muted: #8b95a5;
+  --accent: #3eb8ff;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  min-height: 100vh;
+}
+
+.dash-header {
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 1.25rem;
+}
+
+.dash-header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.dash-title {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.dash-badge {
+  font-size: 0.65rem;
+  vertical-align: super;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.dash-sub {
+  margin: 0.35rem 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.dash-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 0.4rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #1e2735;
+  color: var(--text);
+  cursor: pointer;
+  font-size: 0.875rem;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0a0e14;
+  font-weight: 600;
+}
+
+.btn-ghost {
+  background: transparent;
+}
+
+.btn-sm {
+  padding: 0.25rem 0.55rem;
+  font-size: 0.8rem;
+}
+
+.dash-h2 {
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin: 0 0 0.5rem;
+}
+
+.dash-table-wrap {
+  max-width: 1100px;
+  margin: 0 auto 2rem;
+  padding: 0 1.25rem;
+}
+
+.table-scroll {
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  max-height: 70vh;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+th,
+td {
+  padding: 0.45rem 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  position: sticky;
+  top: 0;
+  background: #1a222d;
+  z-index: 1;
+}
+
+tr:hover td {
+  background: rgba(62, 184, 255, 0.06);
+}
+
+.uid-mono {
+  font-family: ui-monospace, monospace;
+  color: #7ec8ff;
+}
+
+td.cs-cell-comment {
+  max-width: 36rem;
+  word-break: break-word;
+  white-space: pre-wrap;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.ts-strip {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.65rem 1.25rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+  background: #101820;
+}
+
+.ts-strip strong {
+  color: var(--text);
+}

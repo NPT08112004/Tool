@@ -1,0 +1,29 @@
+{
+  "name": "facebook-uid-extension",
+  "version": "1.9.22",
+  "description": "Dev tooling (icons, smoke tests) for the Export Facebook UID Chrome extension. The published extension version is manifest.json → version; keep it aligned with this package version when you release.",
+  "main": "generate-icons.js",
+  "scripts": {
+    "icons": "node generate-icons.js",
+    "test": "node scripts/check-icons.cjs && node scripts/selector-smoke.cjs && node scripts/uid-json-extract-smoke.cjs",
+    "test:fixtures": "node scripts/selector-smoke.cjs",
+    "build:popup": "node scripts/build-popup.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "canvas": "^3.2.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.1.40",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^4.7.0",
+    "typescript": "^6.0.3",
+    "vite": "^5.4.21"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node --check E:/FacebookLead/facebook-uid-extension/content/content.js)",
+      "Bash(node --check E:/FacebookLead/facebook-uid-extension/popup/popup.js)"
+    ]
+  }
+}

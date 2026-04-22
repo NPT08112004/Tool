@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kết quả quét bình luận – Facebook UID</title>
+  <link rel="stylesheet" href="keyword-hits.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <span class="header-icon" aria-hidden="true">💬</span>
+        <div>
+          <h1 class="header-title" data-i18n="khTitle">Kết quả quét bình luận</h1>
+          <p class="header-subtitle" data-i18n="khSubtitle">
+            Chỉ hiển thị người có bình luận khớp từ khóa (sau khi quét từ popup).
+          </p>
+          <div id="kwPills" class="kw-pill" hidden></div>
+        </div>
+      </div>
+      <div class="locale-row" role="group" aria-label="Language">
+        <button type="button" class="locale-btn active" data-locale="vi">VI</button>
+        <button type="button" class="locale-btn" data-locale="en">EN</button>
+      </div>
+      <a href="../../popup/popup.html" class="btn btn-ghost" data-i18n="khBack">← Quay lại popup</a>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <button type="button" id="btnRefresh" class="btn btn-primary" data-i18n="khRefresh">Quét lại</button>
+    <button type="button" id="btnExportBlJson" class="btn btn-secondary" data-i18n="khExportJson">JSON BL</button>
+    <button type="button" id="btnExportBlCsv" class="btn btn-secondary" data-i18n="khExportCsv">CSV BL</button>
+    <span id="statCount" class="stat-inline">—</span>
+  </div>
+  <div id="metaBar" class="meta-bar"></div>
+  <div id="alertEmpty" class="alert hidden" data-i18n="khEmptyHint"></div>
+
+  <div id="tableWrap" class="table-wrap hidden">
+    <table>
+      <thead>
+        <tr>
+          <th data-i18n="khThAvatar">Ảnh</th>
+          <th data-i18n="khThUid">UID / Username</th>
+          <th data-i18n="khThName">Tên</th>
+          <th data-i18n="khThSnippet">Đoạn bình luận</th>
+          <th data-i18n="khThScore">Điểm</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <div id="emptyState" class="empty-state hidden" data-i18n="khNoData"></div>
+
+  <script src="../../popup/i18n-popup.js"></script>
+  <script src="../../popup/highlight-keywords.js"></script>
+  <script src="keyword-hits.js"></script>
+</body>
+</html>

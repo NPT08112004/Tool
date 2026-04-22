@@ -1,0 +1,14 @@
+# MongoDB local — dùng khi chưa cài mongod trên Windows/macOS.
+# Chạy: docker compose up -d
+# Sau đó: MONGODB_URI=mongodb://127.0.0.1:27017 npm start
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - fb_uid_mongo_data:/data/db
+
+volumes:
+  fb_uid_mongo_data:

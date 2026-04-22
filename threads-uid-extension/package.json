@@ -1,0 +1,12 @@
+{
+  "name": "threads-uid-extension",
+  "version": "0.2.4",
+  "private": true,
+  "description": "Dev metadata for the Threads UID Chrome extension. Extension version: manifest.json → version.",
+  "scripts": {
+    "icons": "node generate-icons.js"
+  },
+  "devDependencies": {
+    "canvas": "^3.2.3"
+  }
+}

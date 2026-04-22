@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Export Facebook UID</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="app-header__lead">
+      <img class="logo" src="../icons/icon48.png" width="44" height="44" alt="" decoding="async" />
+      <div class="header-text">
+        <h1>
+          Export Facebook UID
+          <span id="countBadge" class="count-badge hidden">0</span>
+        </h1>
+        <p id="extensionTagline" class="header-tagline" data-i18n="extensionTagline"></p>
+        <div id="pageInfo" class="page-info page-info--disconnected" role="status">Chưa kết nối trang Facebook</div>
+      </div>
+    </div>
+    <div class="header-actions" role="group" aria-label="Language">
+      <button type="button" id="localeVi" class="locale-btn active" title="Tiếng Việt">VI</button>
+      <button type="button" id="localeEn" class="locale-btn" title="English">EN</button>
+    </div>
+  </header>
+
+  <div id="scanMetaBar" class="scan-meta-bar hidden" aria-live="polite">
+    <span id="scanMetaText"></span>
+    <span id="diagnosticsText" class="diagnostics-text hidden"></span>
+  </div>
+
+  <details class="mongo-panel">
+    <summary class="mongo-summary" data-i18n="mongoPanelSummary">MongoDB · API đồng bộ UID đã quét</summary>
+    <div class="mongo-body">
+      <p class="mongo-lead" data-i18n="mongoPanelLead"></p>
+      <div class="mongo-row">
+        <label class="mongo-label" for="mongoApiBase" data-i18n="mongoApiBaseLabel">API base URL</label>
+        <input id="mongoApiBase" class="mongo-input" type="text" spellcheck="false"
+               placeholder="http://127.0.0.1:3847" data-i18n-placeholder="mongoApiBasePh" />
+      </div>
+      <div class="mongo-row">
+        <label class="mongo-label" for="mongoApiKey" data-i18n="mongoApiKeyLabel">Bearer token (tuỳ chọn)</label>
+        <input id="mongoApiKey" class="mongo-input" type="password" spellcheck="false" autocomplete="off"
+               placeholder="API_BEARER trên server" data-i18n-placeholder="mongoApiKeyPh" />
+      </div>
+      <div class="mongo-row mongo-row-inline">
+        <label class="filter-only-uid mongo-sync-cb">
+          <input type="checkbox" id="syncMongoEnabled" />
+          <span data-i18n="mongoSyncEnabled">Đồng bộ UID đã quét lên MongoDB (sau mỗi lần quét)</span>
+        </label>
+      </div>
+      <div class="mongo-actions">
+        <button type="button" id="mongoSaveBtn" class="btn btn-secondary btn-sm" data-i18n="mongoSaveSettings">Lưu cấu hình</button>
+        <button type="button" id="mongoTestBtn" class="btn btn-secondary btn-sm" data-i18n="mongoTestBtn">Kiểm tra API</button>
+        <button type="button" id="mongoPushAllBtn" class="btn btn-primary btn-sm" data-i18n="mongoPushAllArchive">Đẩy cả kho UID lên MongoDB</button>
+      </div>
+      <div id="mongoSyncIndicator" class="mongo-sync-indicator hidden"></div>
+    </div>
+  </details>
+
+  <div id="pageTypeBar" class="page-type-bar hidden" role="status">
+    <span id="pageTypeIcon" class="page-type-bar__icon" aria-hidden="true"></span>
+    <span id="pageTypeLabel" class="page-type-bar__label"></span>
+  </div>
+
+  <!-- Step 1: primary actions -->
+  <section class="section-card section-card--primary" aria-labelledby="label-step1">
+    <div class="section-card__head">
+      <span class="section-step" aria-hidden="true">1</span>
+      <h2 class="section-card__title" id="label-step1" data-i18n="sectionScan">Bước 1 · Quét trang đang mở</h2>
+    </div>
+    <div class="section-card__body">
+      <div class="controls controls--hero">
+        <button id="autoScrollBtn" class="btn btn-green" type="button">
+          <span id="scrollIcon" aria-hidden="true">&#9654;</span>
+          <span id="scrollText">Tự cuộn</span>
+        </button>
+        <button id="scanBtn" class="btn btn-primary" type="button">
+          <span id="scanIcon" aria-hidden="true">&#128269;</span>
+          <span id="scanText">Quét</span>
+        </button>
+        <button id="clearBtn" class="btn btn-danger btn-icon-only" type="button" disabled title="Xóa dữ liệu">&#128465;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 2: target & keywords -->
+  <section class="section-card" aria-labelledby="label-step2">
+    <div class="section-card__head">
+      <span class="section-step" aria-hidden="true">2</span>
+      <h2 class="section-card__title" id="label-step2" data-i18n="sectionTarget">Bước 2 · Mục tiêu & từ khóa</h2>
+    </div>
+    <div class="section-card__body section-card__body--flush">
+      <div class="target-section">
+        <button type="button" id="targetToggle" class="target-toggle">
+          <span><span aria-hidden="true">&#127919;</span> <span data-i18n="targetPanelTitle">Quét mục tiêu</span></span>
+          <span id="targetArrow" class="target-arrow" aria-hidden="true">&#9660;</span>
+        </button>
+        <div id="targetPanel" class="target-panel hidden">
+
+          <div class="target-row">
+            <select id="targetType" class="target-select" aria-label="Target type">
+              <option value="followers">&#128101; Followers</option>
+              <option value="following">&#10133; Following</option>
+              <option value="group_members">&#127968; Thành viên nhóm</option>
+              <option value="event_going">&#128197; Đang tham dự sự kiện</option>
+              <option value="event_interested">&#128276; Quan tâm sự kiện</option>
+              <option value="custom">&#128279; URL tùy chỉnh</option>
+            </select>
+            <input id="targetId" type="text" class="target-input"
+                   placeholder="username / group ID / event ID / URL..." />
+          </div>
+
+          <div id="targetPreview" class="target-preview hidden"></div>
+
+          <button type="button" id="openTargetBtn" class="btn btn-primary btn-block">
+            &#128640; Mở trang &amp; tự động quét
+          </button>
+
+          <div class="target-divider" data-i18n="keywordDivider">&#8212; hai chức năng từ khóa độc lập &#8212;</div>
+
+          <div class="keyword-block">
+            <div class="keyword-block-title" data-i18n="keywordSectionPosts"></div>
+            <div class="target-row keyword-scan-row">
+              <input id="keywordInputPosts" type="text" class="target-input"
+                     placeholder="từ khóa bài viết…" data-i18n-placeholder="keywordPhPosts" />
+            </div>
+            <div class="target-row keyword-btns-row">
+              <button type="button" id="scanKeywordPostsBtn" class="btn btn-primary btn-sm" data-i18n="scanKeywordPostsBtn"></button>
+            </div>
+            <div id="keywordStatusPosts" class="kw-status hidden"></div>
+            <div id="keywordPostLinksPanel" class="kw-post-links hidden" aria-live="polite">
+              <div class="kw-post-links-head">
+                <span id="keywordPostLinksTitle" class="kw-post-links-title"></span>
+                <div class="kw-post-links-actions">
+                  <button type="button" id="copyKeywordPostLinksBtn" class="btn btn-secondary btn-sm" data-i18n="keywordPostLinksCopy"></button>
+                  <button type="button" id="exportKeywordPostLinksTxtBtn" class="btn btn-secondary btn-sm" data-i18n="keywordPostLinksExportTxt"></button>
+                </div>
+              </div>
+              <ul id="keywordPostLinksList" class="kw-post-links-ul"></ul>
+            </div>
+          </div>
+
+          <div class="keyword-block">
+            <div class="keyword-block-title" data-i18n="keywordSectionComments"></div>
+
+            <div class="target-row keyword-scan-row">
+              <input id="keywordInputComments" type="text" class="target-input" spellcheck="false"
+                     data-i18n-placeholder="keywordPhComments" />
+            </div>
+            <div class="target-row keyword-scan-row">
+              <input id="negativeKeywordInputComments" type="text" class="target-input" spellcheck="false"
+                     data-i18n-placeholder="negativeKeywordPhComments" />
+            </div>
+
+            <div class="target-row keyword-btns-row">
+              <button type="button" id="scanCurrentPageCommentsBtn" class="btn btn-primary btn-sm">
+                &#128269; Quét BL trang đang mở
+              </button>
+            </div>
+            <div id="scanCurrentPageProgress" class="kw-status hidden"></div>
+
+            <details class="comment-byurl-details">
+              <summary class="comment-byurl-summary">Hoặc nhập link bài để quét tự động…</summary>
+              <div class="target-row keyword-scan-row" style="margin-top:6px">
+                <input id="postUrlCommentInput" type="text" class="target-input" spellcheck="false"
+                       placeholder="https://www.facebook.com/..." data-i18n-placeholder="postUrlCommentsPh" />
+              </div>
+              <div class="target-row keyword-btns-row">
+                <button type="button" id="scanCommentByPostBtn" class="btn btn-graph btn-sm" data-i18n="scanCommentByPostBtn"></button>
+              </div>
+            </details>
+
+            <div id="keywordStatusComments" class="kw-status hidden"></div>
+            <div id="keywordCommentUidsPanel" class="kw-post-links kw-comment-uids hidden" aria-live="polite">
+              <div class="kw-post-links-head">
+                <span id="keywordCommentUidsTitle" class="kw-post-links-title"></span>
+                <div class="kw-post-links-actions">
+                  <button type="button" id="copyKeywordCommentUidsBtn" class="btn btn-secondary btn-sm" data-i18n="keywordCommentUidsCopy"></button>
+                  <button type="button" id="exportKeywordCommentUidsTxtBtn" class="btn btn-secondary btn-sm" data-i18n="keywordCommentUidsExportTxt"></button>
+                </div>
+              </div>
+              <ul id="keywordCommentUidsList" class="kw-post-links-ul"></ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="workflow-feedback">
+    <div id="progressWrap" class="progress-wrap hidden">
+      <div class="progress-track"><div id="progressBar" class="progress-bar" style="width:0%"></div></div>
+      <span id="progressText">0%</span>
+    </div>
+
+    <div id="status" class="status hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <div id="reactionStats" class="reaction-stats hidden"></div>
+  </div>
+
+  <!-- Step 3: export -->
+  <section class="section-card" aria-labelledby="label-step3">
+    <div class="section-card__head">
+      <span class="section-step" aria-hidden="true">3</span>
+      <h2 class="section-card__title" id="label-step3" data-i18n="sectionExport">Bước 3 · Xuất & sao chép</h2>
+    </div>
+    <div class="section-card__body">
+      <input type="file" id="importJsonInput" accept="application/json,.json" class="visually-hidden" aria-hidden="true" />
+      <div class="export-grid">
+        <button type="button" id="importJsonBtn" class="btn btn-secondary btn-export" title="Gộp file fb_uid_export@v1">
+          <span class="btn-export__ico" aria-hidden="true">&#128229;</span><span data-i18n="importJson">Nhập JSON</span>
+        </button>
+        <button type="button" id="exportCsvBtn" class="btn btn-secondary btn-export" disabled title="CSV đầy đủ cột (CRM / Excel)">
+          <span class="btn-export__ico" aria-hidden="true">&#128190;</span><span>CSV</span>
+        </button>
+        <button type="button" id="exportJsonBtn" class="btn btn-secondary btn-export" disabled title="JSON schema ổn định cho pipeline / script">
+          <span class="btn-export__ico" aria-hidden="true">&#128196;</span><span>JSON</span>
+        </button>
+        <button type="button" id="exportAdsBtn" class="btn btn-secondary btn-export" disabled title="Xuất đúng format Facebook Custom Audience">
+          <span class="btn-export__ico" aria-hidden="true">&#127919;</span><span>Ads</span>
+        </button>
+        <button type="button" id="exportTxtBtn" class="btn btn-secondary btn-export" disabled>
+          <span class="btn-export__ico" aria-hidden="true">&#128203;</span><span>UID</span>
+        </button>
+        <button type="button" id="copyAllBtn" class="btn btn-secondary btn-export" disabled>
+          <span class="btn-export__ico" aria-hidden="true">&#128203;</span><span>Copy</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Session & Graph -->
+  <section class="section-card section-card--compact" aria-labelledby="label-session">
+    <div class="section-card__head">
+      <span class="section-ico" aria-hidden="true">&#128193;</span>
+      <h2 class="section-card__title section-card__title--sub" id="label-session" data-i18n="sectionSession">Phiên làm việc & Graph API</h2>
+    </div>
+    <div class="section-card__body">
+      <div class="session-grid">
+        <div class="session-row">
+          <button type="button" id="openProfilesBtn" class="btn btn-purple" disabled>&#128279; Mở profile</button>
+          <button type="button" id="saveBtn" class="btn btn-save" disabled>&#128190; Lưu phiên</button>
+          <button type="button" id="historyBtn" class="btn btn-history">&#128337; Lịch sử</button>
+          <button type="button" id="openDashboardBtn" class="btn btn-secondary" data-i18n="openDashboard">&#128202; Bảng lớn</button>
+        </div>
+        <div class="session-row team-row">
+          <button type="button" id="exportTeamTagsBtn" class="btn btn-secondary btn-sm" data-i18n="exportTeamTags">&#128229; Xuất tag nhóm (JSON)</button>
+          <input type="file" id="importTeamTagsInput" accept="application/json,.json" class="visually-hidden" aria-hidden="true" />
+          <button type="button" id="importTeamTagsBtn" class="btn btn-secondary btn-sm" data-i18n="importTeamTags">&#128193; Nhập tag nhóm</button>
+        </div>
+        <div class="session-row team-row">
+          <button type="button" id="markMessagedBtn" class="btn btn-secondary btn-sm" data-i18n="markMessaged" data-i18n-title="markMessagedTitle" title=""></button>
+          <button type="button" id="unmarkMessagedBtn" class="btn btn-secondary btn-sm" data-i18n="unmarkMessaged" data-i18n-title="unmarkMessagedTitle" title=""></button>
+        </div>
+        <div class="session-row team-row">
+          <button type="button" id="fullBackupExportBtn" class="btn btn-secondary btn-sm" data-i18n="fullBackupExport" data-i18n-title="fullBackupExportTitle" title=""></button>
+          <input type="file" id="fullBackupImportInput" accept="application/json,.json" class="visually-hidden" aria-hidden="true" />
+          <button type="button" id="fullBackupImportBtn" class="btn btn-secondary btn-sm" data-i18n="fullBackupImport" data-i18n-title="fullBackupImportTitle" title=""></button>
+        </div>
+        <div class="session-row session-row--graph">
+          <button type="button" id="enrichBtn" class="btn btn-graph" disabled title="Dùng Graph API tra tên & ảnh cho UID số">&#128269; Enrich UID</button>
+          <button type="button" id="graphApiBtn" class="btn btn-graph-outline">&#128101; Graph API</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filters + tabs + table -->
+  <div id="statsBar" class="stats-bar hidden">
+    <div class="stats-bar__label" data-i18n="sectionFilter">Lọc danh sách</div>
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab active" data-tab="all" role="tab" aria-selected="true">
+        <span class="tab-label" data-i18n="tabAll">Tất cả</span><span id="cntAll" class="tab-num">0</span>
+      </button>
+      <button type="button" class="tab" data-tab="uid" role="tab" title="Chỉ dòng có ID số (profile.php?id= hoặc /groups/.../user/)">
+        <span class="tab-label" data-i18n="tabUid">UID số</span><span id="cntUid" class="tab-num">0</span>
+      </button>
+      <button type="button" class="tab" data-tab="slug" role="tab" title="Chỉ @username từ đường dẫn /slug">
+        <span class="tab-label" data-i18n="tabSlug">Username</span><span id="cntSlug" class="tab-num">0</span>
+      </button>
+      <button type="button" class="tab" data-tab="tagged" role="tab">
+        <span class="tab-label" data-i18n="tabTagged">Có nhãn</span><span id="cntTagged" class="tab-num">0</span>
+      </button>
+      <button type="button" class="tab" data-tab="not_messaged" role="tab" data-i18n-title="tabNotMessagedTitle" title="">
+        <span class="tab-label" data-i18n="tabNotMessaged">Chưa nhắn</span><span id="cntNotMessaged" class="tab-num">0</span>
+      </button>
+    </div>
+    <div class="filter-row">
+      <input id="filterInput" type="search" placeholder="&#128269; Tìm tên, UID, nhãn..." data-i18n-placeholder="filterPh" data-i18n-title="filterInputTitle" title="" autocomplete="off" enterkeyhint="search" />
+      <button type="button" id="selectAllBtn" class="btn-check-all" title="Chọn/bỏ tất cả">☐</button>
+    </div>
+    <div class="filter-row-extra">
+      <label class="filter-only-uid" title="Ẩn username (@slug). Chỉ giữ UID số lấy từ liên kết profile / nhóm.">
+        <input type="checkbox" id="onlyNumericUid" />
+        <span data-i18n="onlyNumeric">Chỉ UID số (người dùng)</span>
+      </label>
+      <label class="filter-only-uid" title="Dựa trên cookie c_user khi đã đăng nhập Facebook">
+        <input type="checkbox" id="excludeSelfUid" />
+        <span data-i18n="excludeSelf">Ẩn UID của tôi (cookie c_user)</span>
+      </label>
+      <label class="filter-only-uid" data-i18n-title="hideScannedDupesTitle" title="">
+        <input type="checkbox" id="hideScannedDupes" checked />
+        <span data-i18n="hideScannedDupes">Ẩn UID đã lưu trong kho</span>
+        <span id="scannedDbBadge" class="scanned-db-badge" aria-live="polite"></span>
+      </label>
+      <button type="button" id="clearScannedDbBtn" class="btn-clear-scanned-db" data-i18n="clearScannedDb" data-i18n-title="clearScannedDbTitle" title="">Xóa kho</button>
+      <button type="button" id="viewScannedArchiveBtn" class="btn-view-scanned-archive" data-i18n="viewScannedArchive" data-i18n-title="viewScannedArchiveTitle" title="">Xem kho</button>
+    </div>
+  </div>
+
+  <details id="guide" class="guide-details">
+    <summary class="guide-summary"><span data-i18n="guideSummary">Hướng dẫn nhanh</span></summary>
+    <div class="guide guide--inner">
+      <p data-i18n="guideP1"></p>
+      <p data-i18n="guideP2"></p>
+      <p data-i18n="guideP3"></p>
+      <p class="guide-subhead" data-i18n="guideSupportTitle"></p>
+      <ul>
+        <li data-i18n="guideLi1"></li>
+        <li data-i18n="guideLi2"></li>
+        <li data-i18n="guideLi3"></li>
+        <li data-i18n="guideLi4"></li>
+        <li data-i18n="guideLi5"></li>
+      </ul>
+    </div>
+  </details>
+
+  <div id="tagDropdown" class="tag-dropdown hidden">
+    <div class="tag-dropdown-inner">
+      <div id="tagList" class="tag-list"></div>
+      <div class="tag-add-row">
+        <input id="tagInput" type="text" placeholder="Nhãn mới..." maxlength="20" />
+        <button type="button" id="tagAddBtn">+</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tableWrapper" class="table-wrapper hidden">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col"><input type="checkbox" id="checkAll" /></th>
+          <th scope="col">Ảnh</th>
+          <th scope="col" class="th-sort" data-sort="id" title="Sort"><span data-i18n="thUid">UID / Username</span><span class="sort-ind"></span></th>
+          <th scope="col" class="th-sort" data-sort="name" title="Sort"><span data-i18n="thName">Tên</span><span class="sort-ind"></span></th>
+          <th scope="col" class="th-sort" data-sort="reaction" title="Sort"><span data-i18n="thReact">😍</span><span class="sort-ind"></span></th>
+          <th scope="col" class="th-sort" data-sort="score" title="Sort"><span data-i18n="thScore">Điểm</span><span class="sort-ind"></span></th>
+          <th scope="col"><span data-i18n="thKeywordPost">Bài (keyword)</span></th>
+          <th scope="col"><span data-i18n="thTags">🏷️</span></th>
+          <th scope="col" class="th-actions"></th>
+        </tr>
+      </thead>
+      <tbody id="resultsBody"></tbody>
+    </table>
+  </div>
+
+</div>
+<script src="i18n-popup.js"></script>
+<script src="highlight-keywords.js"></script>
+<script type="module" src="popup.js"></script>
+</body>
+</html>

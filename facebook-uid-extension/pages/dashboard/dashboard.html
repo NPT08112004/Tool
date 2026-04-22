@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Facebook UID</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <header class="dash-header">
+    <div class="dash-header-inner">
+      <h1 class="dash-title">Dashboard <span class="dash-badge">local</span></h1>
+      <p id="dashSubtitle" class="dash-sub"></p>
+      <div class="dash-actions">
+        <a class="btn btn-ghost" href="../../popup/popup.html">← Popup</a>
+        <button type="button" id="btnReload" class="btn btn-primary">Tải lại snapshot</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="dash-charts" id="chartsSection" aria-label="Charts">
+    <h2 class="dash-h2">Reaction</h2>
+    <div id="reactionBars" class="reaction-bars"></div>
+  </section>
+
+  <section class="dash-table-wrap">
+    <div class="dash-toolbar">
+      <span id="dashCount" class="dash-count"></span>
+      <label class="dash-page">
+        Trang
+        <input type="number" id="pageInput" min="1" value="1" class="dash-page-input" />
+        / <span id="pageTotal">1</span>
+      </label>
+      <button type="button" id="btnPrev" class="btn btn-sm">←</button>
+      <button type="button" id="btnNext" class="btn btn-sm">→</button>
+      <button type="button" id="btnExportCsv" class="btn btn-sm">CSV (trang)</button>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>UID</th>
+            <th>Tên</th>
+            <th>Reaction</th>
+            <th>Điểm</th>
+            <th>Nguồn</th>
+            <th>Sources</th>
+          </tr>
+        </thead>
+        <tbody id="dashBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

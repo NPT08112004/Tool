@@ -1,0 +1,106 @@
+{
+  "manifest_version": 3,
+  "name": "Export Facebook UID",
+  "version": "1.9.22",
+  "description": "Export lists you can access on Facebook (UID, reactions, tags) + optional Graph API. JSON/CSV for pipelines. EN: Same — read-only export tool.",
+
+  "permissions": [
+    "tabs",
+    "scripting",
+    "storage",
+    "identity",
+    "clipboardWrite"
+  ],
+
+  "optional_host_permissions": [
+    "http://127.0.0.1/*",
+    "http://localhost/*",
+    "https://127.0.0.1/*",
+    "https://localhost/*",
+    "http://127.0.0.1:3847/*",
+    "http://localhost:3847/*",
+    "https://127.0.0.1:3847/*",
+    "https://localhost:3847/*"
+  ],
+
+  "host_permissions": [
+    "https://www.facebook.com/*",
+    "https://m.facebook.com/*",
+    "https://web.facebook.com/*",
+    "https://facebook.com/*",
+    "https://l.facebook.com/*",
+    "https://graph.facebook.com/*"
+  ],
+
+  "oauth2": {
+    "client_id": "1283749983710836",
+    "scopes": [
+      "public_profile",
+      "email",
+      "pages_show_list",
+      "pages_read_engagement",
+      "pages_manage_posts"
+    ]
+  },
+
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16":  "icons/icon16.png",
+      "32":  "icons/icon32.png",
+      "48":  "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "Export Facebook UID"
+  },
+
+  "background": {
+    "service_worker": "background/background.js",
+    "type": "module"
+  },
+
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.facebook.com/*",
+        "https://m.facebook.com/*",
+        "https://web.facebook.com/*",
+        "https://facebook.com/*",
+        "https://l.facebook.com/*"
+      ],
+      "js": ["content/uid-json-extract.js", "content/interceptor.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.facebook.com/*",
+        "https://m.facebook.com/*",
+        "https://web.facebook.com/*",
+        "https://facebook.com/*",
+        "https://l.facebook.com/*"
+      ],
+      "js": ["content/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "pages/comment-stats/comment-stats.html",
+        "pages/comment-stats/comment-stats.js",
+        "pages/comment-stats/comment-stats.css",
+        "pages/dashboard/dashboard.css"
+      ],
+      "matches": ["https://www.facebook.com/*", "https://m.facebook.com/*", "https://web.facebook.com/*", "https://facebook.com/*", "https://l.facebook.com/*"]
+    }
+  ],
+
+  "icons": {
+    "16":  "icons/icon16.png",
+    "32":  "icons/icon32.png",
+    "48":  "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

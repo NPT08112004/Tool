@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Facebook Graph API</title>
+    <link rel="stylesheet" href="graphapi.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M24 12.073C24 5.403 18.627 0 12 0S0 5.403 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97H15.83c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z" fill="#1877F2"/>
+        </svg>
+        <span>Facebook Graph API Explorer</span>
+      </div>
+      <button id="btn-logout" class="btn-icon hidden" title="Đăng xuất">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Loading -->
+    <div id="loading" class="loading">
+      <div class="spinner"></div>
+      <p>Đang tải...</p>
+    </div>
+
+    <!-- Login Section -->
+    <section id="section-login" class="section hidden">
+      <div class="login-illustration">
+        <svg width="72" height="72" viewBox="0 0 72 72" fill="none">
+          <circle cx="36" cy="36" r="36" fill="#E7F3FF"/>
+          <path d="M48 36.073C48 29.403 42.627 24 36 24S24 29.403 24 36.073C24 42.1 28.388 47.094 34.125 48v-8.437h-3.047v-3.49h3.047v-2.663c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.514c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V48C43.612 47.094 48 42.1 48 36.073z" fill="#1877F2"/>
+        </svg>
+      </div>
+      <h2>Kết nối với Facebook</h2>
+
+      <!-- Mode switcher tabs -->
+      <div class="login-mode-tabs">
+        <button class="login-mode-tab active" data-mode="manual">
+          📋 Dán Token thủ công
+        </button>
+        <button class="login-mode-tab" data-mode="oauth">
+          🔑 Đăng nhập OAuth
+        </button>
+      </div>
+
+      <!-- Manual token mode (hiển thị mặc định) -->
+      <div id="mode-manual" class="login-mode-content">
+        <div class="manual-guide">
+          <p class="subtitle" style="margin-bottom:12px">Chọn cách lấy token phù hợp:</p>
+
+          <!-- Method A: Graph API Explorer -->
+          <div class="method-block">
+            <div class="method-title">
+              <span class="method-badge">A</span>
+              Dùng Graph API Explorer
+              <span class="method-note">— Nếu đã có developer account</span>
+            </div>
+            <ol class="guide-steps">
+              <li>Truy cập <a href="https://developers.facebook.com/tools/explorer/" target="_blank" class="link">Graph API Explorer ↗</a></li>
+              <li>Nhấn <strong>"Get Token"</strong> → <strong>"Get User Access Token"</strong></li>
+              <li>Tích: <code>public_profile</code> <code>email</code> <code>user_friends</code> <code>pages_show_list</code> <code>pages_read_engagement</code></li>
+              <li>Nhấn <strong>"Generate Access Token"</strong> → Copy</li>
+            </ol>
+          </div>
+
+          <!-- Method B: Browser DevTools -->
+          <div class="method-block" style="margin-top:12px">
+            <div class="method-title">
+              <span class="method-badge method-badge-green">B</span>
+              Lấy từ trình duyệt (F12)
+              <span class="method-note">— Chỉ cần Facebook thường</span>
+            </div>
+            <ol class="guide-steps">
+              <li>Mở <a href="https://www.facebook.com" target="_blank" class="link">facebook.com ↗</a> và đăng nhập</li>
+              <li>Nhấn <strong>F12</strong> → tab <strong>"Network"</strong></li>
+              <li>Lọc theo: <code>access_token</code> rồi nhấn <strong>F5</strong></li>
+              <li>Click request tới <code>graph.facebook.com</code> → tìm <code>access_token=EAA...</code> → Copy</li>
+            </ol>
+          </div>
+
+          <p style="font-size:12px;color:#65676b;margin-top:10px">📌 Sau khi có token, dán vào ô bên dưới:</p>
+        </div>
+        <div class="token-input-wrap">
+          <textarea id="manual-token-input" class="token-textarea" placeholder="Dán Access Token tại đây...&#10;(EAAxxxxxxxxxxxxxxxx...)"></textarea>
+        </div>
+        <button id="btn-manual-login" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          Xác nhận Token & Kết nối
+        </button>
+        <p class="permissions-note" style="margin-top:10px">
+          ⚠️ Token có hiệu lực ~1–2 giờ (short-lived). Cần lấy lại khi hết hạn.
+        </p>
+      </div>
+
+      <!-- OAuth mode (ẩn mặc định, cần App ID) -->
+      <div id="mode-oauth" class="login-mode-content hidden">
+        <div class="oauth-notice">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#856404" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          Cần cấu hình <strong>Facebook App ID</strong> trong file <code>manifest.json</code> và <code>background/background.js</code> trước khi dùng.
+          Xem hướng dẫn trong <code>SETUP.md</code> — Cách 2.
+        </div>
+        <button id="btn-login" class="btn btn-primary" style="margin-top:12px">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M24 12.073C24 5.403 18.627 0 12 0S0 5.403 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97H15.83c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+          </svg>
+          Đăng nhập với Facebook (OAuth)
+        </button>
+      </div>
+    </section>
+
+    <!-- Profile Section -->
+    <section id="section-profile" class="section hidden">
+      <!-- User Card -->
+      <div class="user-card">
+        <img id="user-avatar" class="user-avatar" src="" alt="Avatar" />
+        <div class="user-info">
+          <h3 id="user-name">--</h3>
+          <p id="user-email" class="user-meta">--</p>
+          <p id="user-id" class="user-uid">UID: --</p>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab active" data-tab="profile">Profile</button>
+        <button class="tab" data-tab="pages">Trang của tôi</button>
+        <button class="tab" data-tab="interactions">💬 Tương tác</button>
+        <button class="tab" data-tab="lookup">Tra cứu</button>
+        <button class="tab" data-tab="messenger">💬 Nhắn tin</button>
+        <button class="tab" data-tab="raw">JSON</button>
+      </div>
+
+      <!-- Tab: Profile -->
+      <div id="tab-profile" class="tab-content active">
+        <div id="profile-fields" class="info-grid"></div>
+        <div class="action-row">
+          <button id="btn-copy-uid" class="btn btn-secondary btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+            </svg>
+            Copy UID
+          </button>
+          <button id="btn-copy-token" class="btn btn-secondary btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.778 7.778 5.5 5.5 0 017.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+            </svg>
+            Copy Token
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab: Pages (Trang của tôi) -->
+      <div id="tab-pages" class="tab-content hidden">
+        <div class="pages-header">
+          <span id="pages-count" class="badge">-- trang</span>
+          <button id="btn-load-pages" class="btn btn-primary btn-sm">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+            </svg>
+            Tải danh sách trang
+          </button>
+        </div>
+
+        <!-- Permission notice -->
+        <div id="pages-permission-notice" class="permission-notice hidden">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#856404" stroke-width="2" style="flex-shrink:0;margin-top:2px">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <div>
+            Token chưa có quyền <code>pages_show_list</code>.<br/>
+            <button id="btn-rerequest" style="margin-top:8px;padding:6px 14px;background:#1877F2;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:600;font-size:13px">
+              🔑 Cấp quyền lại
+            </button>
+          </div>
+        </div>
+
+        <div id="pages-list" class="pages-list"></div>
+
+        <!-- Page detail panel -->
+        <div id="page-detail" class="page-detail hidden">
+          <div class="page-detail-header">
+            <button id="btn-back-pages" class="btn-back">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="15 18 9 12 15 6"/>
+              </svg>
+              Quay lại
+            </button>
+            <span id="page-detail-title" class="page-detail-name"></span>
+          </div>
+          <div id="page-detail-fields" class="info-grid"></div>
+          <div class="action-row" style="margin-top:12px">
+            <button id="btn-copy-page-id" class="btn btn-secondary btn-sm">Copy Page ID</button>
+            <button id="btn-copy-page-token" class="btn btn-secondary btn-sm">Copy Page Token</button>
+          </div>
+          <div class="page-token-note">
+            💡 <strong>Page Access Token</strong> dùng để đăng bài, xem insights, quản lý page qua API.
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Lookup UID / Page -->
+      <div id="tab-lookup" class="tab-content hidden">
+        <div class="lookup-form">
+          <label class="lookup-label">Tra cứu UID người dùng hoặc Page ID</label>
+          <div class="lookup-input-row">
+            <input id="lookup-input" type="text" placeholder="Nhập UID số, username hoặc Page ID..." class="input-field" />
+            <button id="btn-lookup" class="btn btn-primary btn-sm">Tra cứu</button>
+          </div>
+        </div>
+        <div id="lookup-result" class="lookup-result hidden"></div>
+      </div>
+
+      <!-- Tab: Mở chat theo UID (không gửi API tự động) -->
+      <div id="tab-messenger" class="tab-content hidden">
+        <div class="messenger-note">
+          <strong>Giới hạn của Facebook / Meta</strong><br />
+          Không có quyền Graph API nào cho phép extension <strong>tự động gửi tin nhắn</strong> tới UID người lạ.
+          Messenger cho Page dùng <em>PSID</em> (không phải UID hồ sơ) và cần người nhắn trước / kịch bản hợp lệ.<br /><br />
+          Tab này chỉ giúp bạn: <strong>chuẩn hóa danh sách UID</strong>, <strong>copy nội dung tin</strong> và <strong>mở khung chat facebook.com</strong> để bạn <strong>dán và gửi thủ công</strong> (trình duyệt phải đã đăng nhập Facebook).
+        </div>
+        <label class="lookup-label" for="msg-uid-input">Dán một hoặc nhiều UID (mỗi dòng một UID, hoặc cách nhau bởi dấu phẩy / khoảng trắng)</label>
+        <textarea id="msg-uid-input" class="msg-uid-textarea" rows="5" placeholder="Ví dụ:&#10;615812345678901&#10;1000123456789012"></textarea>
+        <div class="messenger-toolbar">
+          <button type="button" id="btn-msg-parse" class="btn btn-primary btn-sm">Phân tích UID</button>
+          <button type="button" id="btn-msg-copy-body" class="btn btn-secondary btn-sm">Copy nội dung tin nhắn</button>
+          <button type="button" id="btn-msg-open-next" class="btn btn-secondary btn-sm">Mở chat UID tiếp theo</button>
+        </div>
+        <label class="lookup-label" for="msg-body-input" style="margin-top:12px">Nội dung tin nhắn (bản nháp — bạn tự dán vào Messenger)</label>
+        <textarea id="msg-body-input" class="msg-uid-textarea" rows="4" placeholder="Nhập tin nhắn… rồi dùng « Copy nội dung tin nhắn », mở chat và dán (Ctrl+V)."></textarea>
+        <p id="msg-parse-status" class="msg-parse-status hidden"></p>
+        <div id="msg-uid-list" class="msg-uid-list"></div>
+      </div>
+
+      <!-- Tab: Friends -->
+      <div id="tab-friends" class="tab-content hidden">
+        <div class="friends-header">
+          <span id="friends-count" class="badge">0 bạn bè dùng app</span>
+          <button id="btn-load-friends" class="btn btn-secondary btn-sm">Tải danh sách</button>
+        </div>
+        <div id="friends-list" class="friends-list"></div>
+        <p class="friends-note">
+          ⚠️ Chỉ hiển thị bạn bè đã cài đặt cùng app này (giới hạn API Facebook từ 2015)
+        </p>
+      </div>
+
+      <!-- Tab: Tương tác (Comments + Reactions) -->
+      <div id="tab-interactions" class="tab-content hidden">
+        <!-- Bước 1: Nhập Page ID + tải bài -->
+        <div class="interact-header" style="flex-wrap:wrap;gap:8px">
+          <input id="page-id-input" type="text" class="input-field"
+            placeholder="Page ID (vd: 1109475278909129)"
+            style="flex:1;min-width:160px;font-size:12px;padding:6px 10px" />
+          <button id="btn-load-posts" class="btn btn-primary btn-sm">📋 Tải bài viết</button>
+          <span id="posts-status" class="badge" style="display:none"></span>
+        </div>
+
+        <!-- Danh sách bài viết -->
+        <div id="posts-list" class="posts-list"></div>
+
+        <!-- Bước 2: Xem tương tác của bài chọn -->
+        <div id="interact-panel" class="interact-panel hidden">
+          <div class="interact-panel-header">
+            <button id="btn-back-posts" class="btn-back">← Quay lại</button>
+            <span id="interact-post-title" class="page-detail-name"></span>
+          </div>
+
+          <!-- Sub-tabs: Comments / Reactions -->
+          <div class="interact-tabs">
+            <button class="interact-tab active" data-itab="reactions">😍 Reactions</button>
+            <button class="interact-tab" data-itab="comments">💬 Comments</button>
+          </div>
+
+          <!-- Reactions -->
+          <div id="itab-reactions" class="itab-content">
+            <div class="interact-toolbar">
+              <select id="reaction-filter-sel" class="reaction-filter-sel">
+                <option value="">Tất cả loại</option>
+                <option value="LIKE">👍 Like</option>
+                <option value="LOVE">❤️ Love</option>
+                <option value="HAHA">😆 Haha</option>
+                <option value="WOW">😮 Wow</option>
+                <option value="SAD">😢 Sad</option>
+                <option value="ANGRY">😡 Angry</option>
+                <option value="CARE">🤗 Care</option>
+              </select>
+              <button id="btn-load-reactions" class="btn btn-primary btn-sm">Tải reactions</button>
+              <button id="btn-export-reactions" class="btn btn-secondary btn-sm" disabled>📥 Export CSV</button>
+            </div>
+            <div id="reactions-count" class="badge" style="display:none"></div>
+            <div id="reactions-list" class="interact-list"></div>
+          </div>
+
+          <!-- Comments -->
+          <div id="itab-comments" class="itab-content hidden">
+            <div class="interact-toolbar">
+              <button id="btn-load-comments" class="btn btn-primary btn-sm">Tải bình luận</button>
+              <button id="btn-export-comments" class="btn btn-secondary btn-sm" disabled>📥 Export CSV</button>
+            </div>
+            <div id="comments-count" class="badge" style="display:none"></div>
+            <div id="comments-list" class="interact-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Raw JSON -->
+      <div id="tab-raw" class="tab-content hidden">
+        <div class="raw-toolbar">
+          <span class="raw-label">Graph API Response — /me</span>
+          <button id="btn-copy-raw" class="btn btn-secondary btn-sm">Copy JSON</button>
+        </div>
+        <pre id="raw-json" class="raw-json"></pre>
+      </div>
+    </section>
+
+    <!-- Error Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="graphapi.js"></script>
+  </body>
+</html>

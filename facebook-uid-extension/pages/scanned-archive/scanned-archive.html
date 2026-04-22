@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kho UID đã quét</title>
+  <link rel="stylesheet" href="scanned-archive.css" />
+</head>
+<body>
+  <header>
+    <h1 data-i18n="archiveTitle">Kho UID đã quét</h1>
+    <p id="archiveMeta" class="meta"></p>
+  </header>
+  <div class="toolbar">
+    <input type="search" id="archiveFilter" data-i18n-placeholder="archiveFilterPh" placeholder="" autocomplete="off" />
+    <button type="button" id="archiveReload" class="btn" data-i18n="archiveReload">Tải lại</button>
+    <button type="button" id="archiveExportJson" class="btn" data-i18n="archiveExportJson">Xuất JSON</button>
+    <button type="button" id="archiveExportTxt" class="btn" data-i18n="archiveExportTxt">Xuất TXT</button>
+    <button type="button" id="archiveCopyUids" class="btn btn-primary" data-i18n="archiveCopyUids">Copy UID</button>
+  </div>
+  <div class="wrap">
+    <div id="archiveEmpty" class="empty hidden" data-i18n="archiveEmpty">Chưa có UID nào trong kho.</div>
+    <table id="archiveTable" class="hidden">
+      <thead>
+        <tr>
+          <th data-i18n="archiveThId">UID / Username</th>
+          <th data-i18n="archiveThTime">Lưu lúc</th>
+        </tr>
+      </thead>
+      <tbody id="archiveBody"></tbody>
+    </table>
+  </div>
+  <script src="../../popup/i18n-popup.js"></script>
+  <script src="scanned-archive.js"></script>
+</body>
+</html>

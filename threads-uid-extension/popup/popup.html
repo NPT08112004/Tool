@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Threads UID</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="head">
+      <h1 class="h1" data-i18n="title">Threads UID</h1>
+      <p class="sub" data-i18n="tagline"></p>
+      <div class="locale">
+        <button type="button" class="loc active" data-locale="vi" aria-pressed="true">VI</button>
+        <button type="button" class="loc" data-locale="en" aria-pressed="false">EN</button>
+      </div>
+    </header>
+
+    <p id="ctxHint" class="hint" role="status"></p>
+    <div class="row">
+      <input type="search" id="filter" data-i18n-placeholder="filterPh" class="input" autocomplete="off" />
+    </div>
+    <div class="toolbar">
+      <button type="button" id="btnScan" class="btn" data-i18n="btnScanDom"></button>
+      <button type="button" id="btnScroll" class="btn btn-primary" data-i18n="btnScroll"></button>
+      <button type="button" id="btnStop" class="btn" data-i18n="btnStop"></button>
+      <button type="button" id="btnClear" class="btn btn-danger" data-i18n="btnClear"></button>
+      <button type="button" id="btnCsv" class="btn" data-i18n="btnExportCsv"></button>
+      <button type="button" id="btnJson" class="btn" data-i18n="btnExportJson"></button>
+      <button type="button" id="btnOpenStats" class="btn" data-i18n="btnOpenStats"></button>
+    </div>
+    <p class="meta" id="meta"></p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-i18n="colId"></th>
+            <th data-i18n="colUser"></th>
+            <th data-i18n="colName"></th>
+            <th data-i18n="colVerified"></th>
+            <th data-i18n="colSources"></th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <p id="empty" class="empty" data-i18n="empty" hidden></p>
+
+    <section class="section" aria-labelledby="secCommentsH">
+      <h2 id="secCommentsH" class="h2sec" data-i18n="sectionComments">Bình luận trong bài</h2>
+      <p class="sub" data-i18n="subComments"></p>
+      <div class="row">
+        <input type="search" id="filterComment" class="input" autocomplete="off" />
+      </div>
+      <div class="toolbar">
+        <button type="button" id="btnScanComments" class="btn btn-primary" data-i18n="btnScanComments"></button>
+        <button type="button" id="btnClearComments" class="btn btn-danger" data-i18n="btnClearComments"></button>
+        <button type="button" id="btnCsvComments" class="btn" data-i18n="btnExportCommentCsv"></button>
+      </div>
+      <p class="meta" id="metaComments"></p>
+      <div class="table-wrap table-wrap--comments">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="colIdShort"></th>
+              <th data-i18n="colPk"></th>
+              <th data-i18n="colUser"></th>
+              <th data-i18n="colSnips"></th>
+              <th data-i18n="colTextPreview"></th>
+            </tr>
+          </thead>
+          <tbody id="tbodyComments"></tbody>
+        </table>
+      </div>
+      <p id="emptyComments" class="empty" data-i18n="emptyComments" hidden></p>
+    </section>
+  </div>
+
+  <script src="../i18n.js"></script>
+  <script src="../highlight.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

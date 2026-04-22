@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thống kê bình luận — Threads UID</title>
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="comment-stats.css" />
+</head>
+<body>
+  <header class="dash-header">
+    <div class="dash-header-inner">
+      <h1 class="dash-title">Thống kê bình luận <span class="dash-badge">Threads · local</span></h1>
+      <p id="tsError" class="cs-error hidden" role="alert"></p>
+      <p id="tsSubtitle" class="dash-sub"></p>
+      <div class="dash-actions">
+        <a class="btn btn-ghost" href="../../popup/popup.html">← Popup</a>
+        <button type="button" id="tsReload" class="btn btn-primary">Tải lại</button>
+        <button type="button" id="tsExportCsv" class="btn btn-sm">CSV</button>
+        <button type="button" id="tsCopyTsv" class="btn btn-sm">Copy TSV</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="tsMetaBanner" class="cs-meta-banner hidden" aria-live="polite"></div>
+
+  <p id="tsStrip" class="ts-strip hidden" role="status"></p>
+
+  <section class="cs-kpis" id="tsKpis" aria-label="Tóm tắt"></section>
+
+  <section class="cs-filter-bar">
+    <label class="cs-filter-label" for="tsFilter">Lọc</label>
+    <input type="search" id="tsFilter" class="cs-filter-input" placeholder="PK, @username, nội dung bình luận…" autocomplete="off" />
+    <span id="tsFilterCount" class="cs-muted"></span>
+    <label class="cs-filter-check">
+      <input type="checkbox" id="tsHideMessaged" />
+      Ẩn người đã nhắn
+    </label>
+    <button type="button" id="tsClearMessaged" class="btn btn-sm btn-ghost" title="Xóa toàn bộ đánh dấu đã nhắn (PK)">Xóa dấu đã nhắn</button>
+  </section>
+
+  <section class="cs-filter-bar ts-backup-bar" aria-label="Sao lưu danh sách đã nhắn">
+    <p id="tsBackupStatus" class="ts-backup-status" role="status"></p>
+    <p class="ts-backup-note">
+      <strong>Lưu ý:</strong> Gỡ extension → Chrome xóa hết storage. Dùng file JSON để giữ danh sách PK đã nhắn khi cài lại hoặc đổi máy.
+    </p>
+    <div class="ts-backup-actions">
+      <button type="button" id="tsExportMessagedJson" class="btn btn-sm">Xuất đã nhắn (JSON)</button>
+      <button type="button" id="tsImportMessagedMerge" class="btn btn-sm">Nhập — gộp</button>
+      <button type="button" id="tsImportMessagedReplace" class="btn btn-sm btn-ghost">Nhập — thay thế</button>
+      <input type="file" id="tsImportMessagedFile" accept=".json,application/json" class="hidden" />
+    </div>
+  </section>
+
+  <section class="dash-table-wrap">
+    <h2 class="dash-h2 cs-h2">Chi tiết từng bình luận</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>UID / PK</th>
+            <th>Tên</th>
+            <th>Nội dung bình luận</th>
+            <th class="ts-col-msg">Đã nhắn</th>
+          </tr>
+        </thead>
+        <tbody id="tsBodyDetail"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="dash-table-wrap cs-section-grouped">
+    <h2 class="dash-h2 cs-h2">Gom theo người (đã viết gì)</h2>
+    <div id="tsGrouped" class="cs-grouped"></div>
+  </section>
+
+  <p id="tsEmpty" class="cs-empty hidden">Chưa có dữ liệu bình luận. Mở bài trên threads.net, bấm «Quét bình luận» trong popup hoặc lướt để API tải reply.</p>
+
+  <script src="stats.js"></script>
+</body>
+</html>

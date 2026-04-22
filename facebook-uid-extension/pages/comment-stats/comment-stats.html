@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thống kê bình luận — Facebook UID</title>
+  <link rel="stylesheet" href="../dashboard/dashboard.css" />
+  <link rel="stylesheet" href="comment-stats.css" />
+</head>
+<body>
+  <header class="dash-header">
+    <div class="dash-header-inner">
+      <h1 class="dash-title">Thống kê bình luận <span class="dash-badge">local</span></h1>
+      <p id="csError" class="cs-error hidden" role="alert"></p>
+      <p id="csSubtitle" class="dash-sub"></p>
+      <div class="dash-actions">
+        <a class="btn btn-ghost" href="../../popup/popup.html">← Popup</a>
+        <button type="button" id="csReload" class="btn btn-primary">Tải lại</button>
+        <button type="button" id="csExportCsv" class="btn btn-sm">CSV</button>
+        <button type="button" id="csCopyTsv" class="btn btn-sm">Copy TSV</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="csMetaBanner" class="cs-meta-banner hidden" aria-live="polite"></div>
+
+  <section class="cs-kpis" id="csKpis" aria-label="Tóm tắt"></section>
+
+  <section class="cs-filter-bar cs-stats-toolbar">
+    <label class="cs-filter-label" for="csFilter">Lọc</label>
+    <input type="search" id="csFilter" class="cs-filter-input" placeholder="UID, tên, nội dung BL…" autocomplete="off" />
+    <span id="csFilterCount" class="cs-muted"></span>
+    <label class="cs-filter-check">
+      <input type="checkbox" id="csHideMessaged" />
+      Ẩn người đã nhắn
+    </label>
+    <button type="button" id="csClearMessaged" class="btn btn-sm btn-ghost" title="Xóa toàn bộ đánh dấu đã nhắn (UID)">Xóa dấu đã nhắn</button>
+  </section>
+
+  <section class="cs-filter-bar cs-backup-bar" aria-label="Sao lưu danh sách đã nhắn">
+    <p id="csBackupStatus" class="cs-backup-status" role="status"></p>
+    <p class="cs-backup-note">
+      <strong>Lưu ý:</strong> Gỡ extension → Chrome xóa storage. Xuất file JSON hoặc đẩy lên MongoDB (API trong popup) để giữ / so sánh UID đã nhắn giữa máy hoặc với truy vấn DB.
+    </p>
+    <div class="cs-backup-actions">
+      <button type="button" id="csExportMessagedJson" class="btn btn-sm">Xuất đã nhắn (JSON)</button>
+      <button type="button" id="csImportMessagedMerge" class="btn btn-sm">Nhập — gộp</button>
+      <button type="button" id="csImportMessagedReplace" class="btn btn-sm btn-ghost">Nhập — thay thế</button>
+      <button type="button" id="csMongoPushMessaged" class="btn btn-sm">Đẩy đã nhắn lên DB</button>
+      <button type="button" id="csMongoPullMessaged" class="btn btn-sm">So khớp từ DB (gộp)</button>
+      <input type="file" id="csImportMessagedFile" accept=".json,application/json" class="hidden" />
+    </div>
+  </section>
+
+  <section class="dash-table-wrap">
+    <h2 class="dash-h2 cs-h2">Chi tiết từng bình luận</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>UID</th>
+            <th>Tên</th>
+            <th>Nội dung bình luận</th>
+            <th class="cs-col-msg">Đã nhắn</th>
+          </tr>
+        </thead>
+        <tbody id="csBodyDetail"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="dash-table-wrap cs-section-grouped">
+    <h2 class="dash-h2 cs-h2">Gom theo UID (đã viết gì)</h2>
+    <div id="csGrouped" class="cs-grouped"></div>
+  </section>
+
+  <p id="csEmpty" class="cs-empty hidden">Chưa có dữ liệu. Chạy «Quét BL &amp; thống kê» từ popup sau khi dán link bài.</p>
+
+  <script src="comment-stats.js"></script>
+</body>
+</html>

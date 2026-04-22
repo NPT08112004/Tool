@@ -1,0 +1,278 @@
+.cs-error {
+  margin: 0.35rem 0 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  background: #3d1f1f;
+  border: 1px solid #8b2f2f;
+  color: #ffb4b4;
+  font-size: 0.85rem;
+}
+
+.cs-meta-banner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.65rem 1.25rem;
+  background: #1a2330;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.cs-meta-banner strong {
+  color: var(--text);
+}
+
+.cs-warn-zero {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.65rem 1.25rem;
+  background: #2a2510;
+  border-bottom: 1px solid #5c4d1a;
+  color: #e8d89a;
+  font-size: 0.85rem;
+}
+
+.cs-kpis {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.cs-kpi {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.65rem 1rem;
+  min-width: 8rem;
+}
+
+.cs-kpi-val {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.cs-kpi-lbl {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 0.15rem;
+}
+
+.cs-filter-bar {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.cs-filter-label {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.cs-filter-input {
+  flex: 1;
+  min-width: 200px;
+  max-width: 420px;
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #0e141c;
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.cs-muted {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.cs-h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.cs-section-grouped {
+  padding-bottom: 2rem;
+}
+
+.cs-grouped {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cs-uid-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+}
+
+.cs-uid-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: baseline;
+  margin-bottom: 0.5rem;
+}
+
+.cs-uid-mono {
+  font-family: ui-monospace, monospace;
+  font-size: 0.85rem;
+  color: var(--accent);
+}
+
+a.cs-uid-profile {
+  font-family: ui-monospace, monospace;
+  font-size: 0.85rem;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+a.cs-uid-profile:hover {
+  text-decoration: underline;
+}
+
+.cs-uid-name {
+  font-weight: 600;
+}
+
+.cs-uid-count {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.cs-uid-comments {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.cs-uid-comments li {
+  margin-bottom: 0.35rem;
+  word-break: break-word;
+}
+
+.cs-empty {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 1.25rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+html.cs-embed body {
+  min-height: 100%;
+}
+
+html.cs-embed .dash-header {
+  padding: 0.65rem 0.85rem;
+}
+
+.uid-mono {
+  font-family: ui-monospace, monospace;
+  font-size: 0.8rem;
+}
+
+td.uid-mono a.cs-uid-profile {
+  font-size: 0.8rem;
+}
+
+td.cs-cell-comment {
+  max-width: 36rem;
+  word-break: break-word;
+  white-space: pre-wrap;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.cs-filter-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  color: var(--text);
+  cursor: pointer;
+  user-select: none;
+}
+
+.cs-filter-check input {
+  accent-color: var(--accent);
+}
+
+.cs-col-msg {
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.cs-msg-toggle.is-done {
+  border-color: #2d6a4f;
+  color: #95d5b2;
+}
+
+.cs-row-messaged {
+  opacity: 0.72;
+}
+
+.cs-card-messaged {
+  border-color: #2d4a3a;
+  box-shadow: inset 0 0 0 1px rgba(45, 106, 79, 0.25);
+}
+
+.cs-backup-bar {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+  padding-top: 0.35rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.cs-backup-note {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.45;
+  max-width: 52rem;
+}
+
+.cs-backup-note strong {
+  color: var(--text);
+}
+
+.cs-backup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.cs-backup-status {
+  margin: 0;
+  font-size: 0.8rem;
+  min-height: 1.2em;
+}
+
+.cs-backup-status.is-ok {
+  color: #95d5b2;
+}
+
+.cs-backup-status.is-err {
+  color: #ffb4b4;
+}

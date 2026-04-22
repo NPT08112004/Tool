@@ -1,0 +1,157 @@
+================================================================================
+  HƯỚNG DẪN CÀI VÀ DÙNG — Export Facebook UID
+  (Hướng đến mọi người, không cần biết máy tính sâu)
+================================================================================
+
+Tài liệu này giải thích từng bước, dùng từ đơn giản. Bạn KHÔNG CẦN biết lập
+trình hay thuật ngữ kỹ thuật.
+
+Extension "Export Facebook UID" là công cụ trên trình duyệt Google Chrome.
+Nó giúp bạn thu thập danh sách người (mã số tài khoản, đường link) từ trang
+Facebook bạn đang xem, để sau đó lưu ra file hoặc sao chép.
+
+--------------------------------------------------------------------------------
+PHẦN 1. CHUẨN BỊ
+--------------------------------------------------------------------------------
+
+1) Máy tính phải cài Google Chrome (trình duyệt có logo màu đỏ–vàng–xanh–lục).
+   Nếu chưa có: vào trang
+   https://www.google.com/chrome/
+   Tải về và cài như cài phần mềm thường.
+
+2) Có tài khoản Facebook — đăng nhập Facebook trên Chrome như ngày nào cũng
+   làm.
+
+3) Bạn cần có một THƯ MỤC trên máy (giải nén hoặc copy từ người gửi) có tên
+   kiểu "facebook-uid-extension". BÊN TRONG thư mục đó phải có file tên
+   manifest.json
+
+   Nếu bạn thấy nhiều thư mục lồng nhau, hãy mở từng lớp cho đến khi thấy
+   đúng thư mục có file manifest.json — đó là thư mục phải chọn khi cài (xem
+   phần dưới).
+
+--------------------------------------------------------------------------------
+PHẦN 2. CÀI EXTENSION VÀO CHROME (chế độ nhà phát triển)
+--------------------------------------------------------------------------------
+
+Làm theo ĐÚNG THỨ TỰ các bước sau.
+
+  Bước 1 — Mở trang quản lý tiện ích
+
+  - Mở Chrome.
+  - Nhấn vào thanh địa chỉ (ô gõ địa chỉ web), xóa chữ đang có.
+  - Gõ đúng:   chrome://extensions
+  - Nhấn phím Enter.
+
+  Bạn sẽ thấy trang quản lý các "tiện ích" (extension).
+
+  Bước 2 — Bật chế độ nhà phát triển
+
+  - Ở góc trên bên phải trang đó, tìm công tắc
+    "Chế độ dành cho nhà phát triển" / "Developer mode"
+  - Bật lên (gạt sang ON).
+
+  Bước 3 — Tải extension từ thư mục
+
+  - Nhấn nút "Tải tiện ích đã giải nén" / "Load unpacked".
+  - Cửa sổ chọn thư mục sẽ mở — chọn ĐÚNG thư mục facebook-uid-extension
+    (thư mục có file manifest.json).
+  - KHÔNG chọn file .zip.
+  - KHÔNG chọn thư mục cha nếu bên trong còn thư mục con — phải chọn thư mục
+    chứa trực tiếp file manifest.json.
+
+  - Nếu thành công, trong danh sách sẽ xuất hiện "Export Facebook UID" kèm
+    biểu tượng (ô vuông bo góc màu xanh, chữ f).
+
+  Bước 4 — Ghim icon ra thanh công cụ (nên làm)
+
+  - Nhìn góc trên bên phải Chrome, có biểu tượng mảnh ghép (tiện ích).
+  - Nhấn vào → tìm "Export Facebook UID" → nhấn "ghim" (hình ghim) để icon
+    luôn hiện trên thanh, bấm cho nhanh khi dùng Facebook.
+
+--------------------------------------------------------------------------------
+PHẦN 3. DÙNG EXTENSION TRÊN FACEBOOK
+--------------------------------------------------------------------------------
+
+3.1 Mở đúng trang
+
+  - Vào Facebook (facebook.com) và đăng nhập nếu cần.
+  - Mở một trang có DANH SÁCH NGƯỜI, ví dụ:
+    + Danh sách bạn bè
+    + Thành viên nhóm
+    + Cửa sổ xem ai đã bấm cảm xúc (thích, tim...) trên bài viết — sau khi
+      bạn mở danh sách đó ra.
+
+3.2 Mở cửa sổ nhỏ của extension
+
+  - Nhấn biểu tượng extension (ô xanh chữ f) trên thanh Chrome.
+
+  Bạn sẽ thấy:
+  - Dòng trạng thái (kết nối tab Facebook hay chưa; nếu không ở Facebook sẽ
+    có nhắc).
+  - Nút "Tự cuộn" (để trang tự cuộn xuống, tải thêm người) và "Quét" (đọc
+    lại danh sách trên màn hình).
+  - Các bước tiếp trên giao diện: mục tiêu / từ khóa, xuất file, v.v.
+
+3.3 Quy trình gợi ý (dễ nhớ)
+
+  1. Cuộn trang hoặc mở danh sách cảm xúc nếu bạn cần nhiều người hơn.
+  2. Nhấn "Tự cuộn" nếu bạn muốn máy tự cuộn để tải dài danh sách (chờ một
+     lúc).
+  3. Nhấn "Quét" để extension lấy thông tin từ những gì đang hiện trên màn
+     hình.
+  4. Xem bảng bên dưới (nếu có dữ liệu). Có thể dùng ô tìm kiếm và các tab
+     lọc.
+  5. Khi ổn, chọn xuất:
+     - CSV — mở được bằng Excel (Bảng tính)
+     - Copy — sao chép nhanh
+     - Các kiểu khác nếu bạn được hướng dẫn thêm (JSON, TXT...)
+
+Lưu ý: Extension chỉ thấy những gì Facebook đã HIỂN THỊ trên trang (đã tải
+trên màn hình). Nếu danh sách dài, hãy cuộn hoặc "Tự cuộn" rồi "Quét" lại.
+
+--------------------------------------------------------------------------------
+PHẦN 4. KHI KHÔNG CHẠY ĐƯỢC
+--------------------------------------------------------------------------------
+
+  - Báo không kết nối Facebook
+    → Kiểm tra địa chỉ trang có phải facebook.com không. Mở lại tab Facebook.
+
+  - Bấm Quét mà không thấy ai
+    → Thử cuộn trang xuống để danh sách hiện ra, rồi Quét lại. Hoặc nhấn
+      Tự cuộn, chờ vài giây, rồi Quét lại.
+
+  - Mọi thứ "đứng" im
+    → Tải lại trang Facebook (phím F5 hoặc nút làm mới), rồi mở extension
+      lại.
+
+  - Vừa cài extension xong mà lỗi
+    → Tắt extension rồi bật lại trong chrome://extensions, hoặc đóng hết
+      Chrome rồi mở lại.
+
+--------------------------------------------------------------------------------
+PHẦN 5. QUYỀN RIÊNG TƯ
+--------------------------------------------------------------------------------
+
+Dữ liệu bạn Quét và Xuất liên quan đến trang bạn đang xem — hãy dùng đúng
+mục đích và tôn trọng quy định của Facebook cũng như luật về bảo vệ dữ liệu
+cá nhân.
+
+Extension KHÔNG thay thế Facebook; nó chỉ đọc thông tin hiển thị trên trình
+duyệt của bạn để bạn lưu file / sao chép.
+
+--------------------------------------------------------------------------------
+PHẦN 6. TIẾNG ANH (rất ngắn) · Short English
+--------------------------------------------------------------------------------
+
+  - Browser: Cần Google Chrome (hoặc trình duyệt dùng nền Chromium giống
+    Chrome). Safari không cài extension Chrome cách này được.
+  - Install: chrome://extensions → bật Developer mode → Load unpacked →
+    chọn thư mục chứa file manifest.json
+  - Use: Mở trang Facebook có danh sách người → bấm icon extension →
+    Scan / Auto-scroll → Export (CSV, v.v.)
+
+================================================================================
+  File này chỉ dành cho hướng dẫn đơn giản. Chi tiết thêm: xem HUONG-DAN-SU-DUNG
+  (nếu cần).
+================================================================================
